@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unofficial Clip Studio Paint Installer for Linux</title>
+  <link rel="icon" href="/assets/favicon.ico">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">
+        <img src="/assets/logo-csp-mark.png" alt="">
+      </span>
+      <span class="brand-text"><strong>Clip Studio Paint</strong><small>unofficial installer for Linux</small></span>
+      <span class="badge" title="Community project. Not affiliated with or endorsed by CELSYS, Inc.">Unofficial</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- Setup -->
+    <section id="screen-setup" class="screen">
+      <div class="hero">
+        <h1>Bring Clip Studio Paint to Linux</h1>
+        <p>An unofficial community workaround: it prepares Wine, the login components and your fonts on your computer, then runs the official Clip Studio Paint Windows installer.</p>
+      </div>
+
+      <div class="notice" role="note">
+        <strong>This is not the official installer.</strong>
+        <p>This project is an independent workaround that runs the official Windows installer under Wine. It is not made by, affiliated with, or endorsed by CELSYS, Inc. Clip Studio Paint and the Clip Studio Paint logo are trademarks of CELSYS, Inc.</p>
+      </div>
+
+      <div id="existing-banner" class="banner" hidden>
+        <div>
+          <strong>An installation already exists.</strong>
+          <p id="existing-text">What would you like to do?</p>
+        </div>
+        <div class="banner-actions">
+          <button type="button" class="chip" data-mode="update">Update</button>
+          <button type="button" class="chip" data-mode="update-wine">Update Wine</button>
+          <button type="button" class="chip" data-mode="install">Reinstall</button>
+          <button type="button" class="chip quiet" data-mode="cancel">Not now</button>
+        </div>
+      </div>
+
+      <section class="card" id="version-card">
+        <div class="card-head">
+          <h2>Choose a version</h2>
+          <span class="hint">Your licence stays with you</span>
+        </div>
+        <div id="version-list" class="option-list" role="radiogroup" aria-label="Clip Studio Paint version"></div>
+        <details class="custom">
+          <summary>Use my own installer</summary>
+          <input id="custom-installer" type="text" spellcheck="false" placeholder="A file path or an https:// download link">
+        </details>
+      </section>
+
+      <section class="card" id="cjk-card">
+        <div class="card-head">
+          <h2>CJK fonts <span class="muted">optional</span></h2>
+          <span class="hint">For Chinese, Japanese and Korean text</span>
+        </div>
+        <div id="cjk-list" class="segmented" role="radiogroup" aria-label="CJK font option"></div>
+        <p id="cjk-note" class="note"></p>
+      </section>
+
+      <section class="card options">
+        <label class="check">
+          <input type="checkbox" id="system-wine">
+          <span><strong>Use the Wine already on this computer</strong><small>The bundled Wine is recommended for login and video export.</small></span>
+        </label>
+      </section>
+
+      <div class="actions">
+        <button id="start" class="primary" type="button">Install Clip Studio Paint</button>
+      </div>
+      <p class="footnote">Unofficial community installer. Clip Studio Paint is a trademark of CELSYS.</p>
+    </section>
+
+    <!-- Progress -->
+    <section id="screen-progress" class="screen" hidden>
+      <div class="progress-head">
+        <div class="step-line">
+          <span id="step-label">Starting</span>
+          <span id="percent-label" class="percent">0%</span>
+        </div>
+        <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="bar-fill"></div></div>
+        <p id="phase" class="phase">Getting ready…</p>
+      </div>
+
+      <div class="log-card">
+        <div class="log-head">
+          <h2>What is happening</h2>
+          <button id="copy-log" class="ghost small" type="button">Copy</button>
+        </div>
+        <pre id="log-pane" aria-live="polite"></pre>
+      </div>
+
+      <div id="awaiting" class="awaiting" hidden>
+        <div class="awaiting-text">
+          <strong>The Clip Studio installer needs you.</strong>
+          <p id="awaiting-text">Finish the installer window, then click Continue.</p>
+        </div>
+        <button id="continue" class="primary" type="button">Continue</button>
+      </div>
+
+      <div class="actions">
+        <button id="cancel" class="danger" type="button">Cancel installation</button>
+      </div>
+    </section>
+
+    <!-- Done -->
+    <section id="screen-done" class="screen" hidden>
+      <div class="result-icon good" aria-hidden="true">✓</div>
+      <h1>Clip Studio Paint is ready</h1>
+      <p id="done-summary" class="lead"></p>
+      <dl id="result-list" class="result-list"></dl>
+      <label class="check launch-check">
+        <input type="checkbox" id="launch-after" checked>
+        <span><strong>Launch CLIP STUDIO when I click Finish</strong><small>The dashboard is where you sign in and activate your licence.</small></span>
+      </label>
+      <div class="actions">
+        <button id="view-log" class="ghost" type="button">View log</button>
+        <button id="open-folder" class="ghost" type="button">Open folder</button>
+        <button id="finish" class="primary" type="button">Finish</button>
+      </div>
+    </section>
+
+    <!-- Error -->
+    <section id="screen-error" class="screen" hidden>
+      <div class="result-icon bad" aria-hidden="true">!</div>
+      <h1 id="error-title">Something went wrong</h1>
+      <p id="error-text" class="lead"></p>
+      <div class="actions">
+        <button id="error-log" class="ghost" type="button">View log</button>
+        <button id="error-copy" class="ghost" type="button">Copy log</button>
+        <button id="error-back" class="primary" type="button">Back to setup</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="log-dialog">
+    <div class="dialog-head">
+      <h2>Installation log</h2>
+      <button id="log-close" class="ghost small" type="button">Close</button>
+    </div>
+    <pre id="log-full"></pre>
+    <div class="dialog-foot">
+      <button id="log-copy" class="ghost small" type="button">Copy</button>
+      <button id="log-folder" class="ghost small" type="button">Open folder</button>
+    </div>
+  </dialog>
+
+  <script src="/defaults.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>

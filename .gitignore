@@ -1,0 +1,5 @@
+# Runtime/cache files generated during development
+*.log
+*.part
+*.tmp
+.cache/

@@ -1,0 +1,22 @@
+Official Clip Studio Paint assets in this directory
+===================================================
+
+  logo-csp-mark.png   Clip Studio Paint app icon (800x800, PNG)
+  logo-csp-bk.webp    Clip Studio Paint wordmark, black variant (360x134)
+  logo-csp-wh.webp    Clip Studio Paint wordmark, white variant (220x82)
+  favicon.ico         clipstudio.net favicon (64x64)
+
+Source: https://www.clipstudio.net/view/img/common/logo/
+Fetched by the project so the installer can be recognised as targeting
+Clip Studio Paint.
+
+Copyright belongs to CELSYS, Inc. These files are NOT covered by this
+project's MIT licence. They are used only to identify the third-party
+application this installer sets up (nominative reference); they imply no
+affiliation with or endorsement by CELSYS. The UI carries an explicit
+disclaimer: "Unofficial community installer. Clip Studio Paint is a
+trademark of CELSYS."
+
+If CELSYS asks to remove them, delete this directory (the UI falls back
+to text-only branding; `index.html` only references logo-csp-mark.png
+and favicon.ico).
